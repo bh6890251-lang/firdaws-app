@@ -1465,7 +1465,7 @@ A.pwm=el=>{ui.pwm=el.dataset.v;render()};
 A.pwPrint=()=>{const p=$("#prt");p.innerHTML='<div class="pb"><button type="button" class="btn" data-a="prtGo">🖨️ طباعة / حفظ PDF</button><button type="button" class="btn s" data-a="prtX">إغلاق</button></div>'+pwHtml(pwCur());p.classList.remove("hid");p.scrollTop=0};
 /* ===== parent portal, phase 2: publish the weekly summary to the teacher's own Supabase (optional, needs internet) ===== */
 const PUBKEY="fd_halaqa3_pub"; /* separate key: never part of S, backups or exports */
-const DEF_URL="https://tcvlffipaxrxvlmaliaq.supabase.co",DEF_KEY="sb_publishable_Nno92kn3tJq0GTcfLqYQjg_7_3YJG4b",DEF_CODE="944ntd27ubedtf";
+const DEF_URL="https://gdqfaombdtozpoyfwisp.supabase.co",DEF_KEY="sb_publishable_JwqLCUZyP2fHZmF8_we1jw_jn3xRd0A",DEF_CODE="axgvk4u4a4jvrb";
 function pubCfg(){let o={};try{o=JSON.parse(localStorage.getItem(PUBKEY)||"{}")||{}}catch(e){}if(!o.url)o.url=DEF_URL;if(!o.key)o.key=DEF_KEY;return o}
 function pubSave(o){try{localStorage.setItem(PUBKEY,JSON.stringify(o));return true}catch(e){toast("تعذّر الحفظ على هذا الجهاز");return false}}
 function pubUrl(v){v=(v||"").trim().replace(/\/+$/,"").replace(/\/rest\/v1$/,"");return(/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(v)||/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(v))?v:null}
