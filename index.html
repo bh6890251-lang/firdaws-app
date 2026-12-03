@@ -1661,7 +1661,7 @@ A.chOpen=async el=>{const C=CH();C.open=el.dataset.id;C.name=el.dataset.n||"";C.
  await chPull(false);chScroll();try{await tRpc("teacher_chat_mark_read",{p_parent_id:C.open});const x=(C.list||[]).find(r=>r.parent_id==C.open);if(x)x.unread=0}catch(e){}};
 
 /* ===== Teacher push for chat messages (2026-11-30). Additive: uses only teacher_push_subscribe/unsubscribe. Works in Chrome / installed PWA, not in an APK WebView. ===== */
-const TP_VAPID="BDU-kIEKTJRtegO0eeF0dVbIFH_n8TlVg9RTNzp3KYGqN-KqzTP_H2KWhAkZrSsozyS8yXQAnVL6-iCeLTMSniQ";
+const TP_VAPID="BOD8I3Sp5IxQ0pdHQrtAtRth6ccPEwpBL3liipE0Zp9wIeY0oYVVfhkWRWvUB2VoA9My7XGi-UIrM2TKUDcVN-8";
 function tpU8(b){const p="=".repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,"+").replace(/_/g,"/")),o=new Uint8Array(r.length);for(let i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
 function tpOK(){return !window.AndroidBridge&&"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window&&location.protocol.startsWith("http")}
 function tpOn(){try{return localStorage.getItem("fd_tpush_on")==="1"&&Notification.permission==="granted"}catch(e){return false}}
